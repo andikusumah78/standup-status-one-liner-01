@@ -7,11 +7,13 @@ on, what is blocking it. Pure Python 3.13 stdlib, deterministic, no network.
 
 import os
 
-LINE = (
-    "Shipped 312 retries before standup, now teaching the deploy bot to "
-    "read its own error logs, blocked by one test that only fails when "
-    "someone is watching."
-)
+# The standup in its three beats: what shipped, what is being worked on,
+# what is blocking it. Kept as parts so each beat stays editable on its own.
+SHIPPED = "Shipped 312 retries before standup"
+WORKING = "now teaching the deploy bot to read its own error logs"
+BLOCKED = "blocked by one test that only fails when someone is watching"
+
+LINE = f"{SHIPPED}, {WORKING}, {BLOCKED}."
 
 
 def main() -> None:
